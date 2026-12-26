@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Battle City — Tank Defense</title>
+  <meta name="description" content="A loving browser tribute to the classic tank game: defend the eagle base, blast through brick, and clear three stages.">
+  <meta name="theme-color" content="#10131c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Battle City">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="marquee">
+      <div>
+        <p class="kicker">Tank defense · Est. 1985 in spirit</p>
+        <h1>BATTLE <span>CITY</span></h1>
+      </div>
+      <button id="sound" class="chip" type="button" aria-pressed="true">Sound on</button>
+    </header>
+
+    <section class="hud" aria-label="Game status">
+      <div><span>Stage</span><strong id="stage">1</strong></div>
+      <div><span>Score</span><strong id="score">0</strong></div>
+      <div><span>Best</span><strong id="best">0</strong></div>
+      <div><span>Lives</span><strong id="lives">3</strong></div>
+      <div><span>Enemies</span><strong id="enemies">10</strong></div>
+    </section>
+
+    <section class="screen-wrap">
+      <canvas id="board" width="832" height="832" aria-label="Battle City game board"></canvas>
+      <div id="overlay" class="overlay">
+        <p class="overlay-kicker" id="overlay-kicker">Stage 1</p>
+        <h2 id="overlay-title">Defend the eagle</h2>
+        <p id="overlay-text">Blast enemy tanks before they reach your base. Brick can be destroyed; steel cannot.</p>
+        <button id="start" type="button">Start battle</button>
+        <p class="hint">Arrows / WASD to drive · Space to fire · P to pause</p>
+      </div>
+    </section>
+
+    <section class="touch-controls" aria-label="Touch controls">
+      <div class="dpad" aria-label="Drive">
+        <button type="button" data-dir="up" aria-label="Drive up">↑</button>
+        <button type="button" data-dir="left" aria-label="Drive left">←</button>
+        <button type="button" data-dir="down" aria-label="Drive down">↓</button>
+        <button type="button" data-dir="right" aria-label="Drive right">→</button>
+      </div>
+      <div class="actions">
+        <button id="pause" class="chip" type="button">Pause</button>
+        <button id="fire" type="button" aria-label="Fire">FIRE</button>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>How to play:</strong> destroy every enemy tank in the stage. If the eagle base is hit, or you run out of lives, the battle is over. Forest hides tanks; water blocks tanks but not bullets.</p>
+      <p class="small">On iPhone: open this page in Safari, tap Share, then <em>Add to Home Screen</em> to play it like an app.</p>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
